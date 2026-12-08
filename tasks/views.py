@@ -1,4 +1,3 @@
-
 from django.contrib import messages
 from .forms import TaskForm
 from datetime import datetime
@@ -75,6 +74,10 @@ def django_task_form(request):
         form = TaskForm(request.POST)
 
         if form.is_valid():
+            messages.success(
+                request,
+                'Your task details passed validation successfully.'
+            )
             return redirect('success')
 
     else:
