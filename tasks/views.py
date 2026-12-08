@@ -1,4 +1,5 @@
 
+from django.contrib import messages
 from .forms import TaskForm
 from datetime import datetime
 
@@ -55,6 +56,10 @@ def html_task_form(request):
 
         # If there are no errors
         if not errors:
+            messages.success(
+                request,
+                'Your task details passed validation successfully.'
+            )
             return redirect('success')
 
     return render(request, 'tasks/html_form.html', {
