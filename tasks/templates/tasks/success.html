@@ -1,0 +1,25 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Success | TaskFlow{% endblock %}
+{% block breadcrumb %}Success{% endblock %}
+
+{% block content %}
+
+<section class="success-page">
+    <div class="success-card">
+        <div class="success-icon">✓</div>
+
+        <p class="eyebrow">FORM SUBMITTED</p>
+        <h1>Validation Successful!</h1>
+
+        <p>
+            Your task details passed the validation process.
+        </p>
+
+        <a href="{% url 'home' %}" class="primary-button">
+            Back to Dashboard
+        </a>
+    </div>
+</section>
+
+{% endblock %}
