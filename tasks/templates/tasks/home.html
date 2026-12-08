@@ -1,22 +1,146 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow | Home</title>
-</head>
-<body>
+{% extends 'tasks/base.html' %}
 
-    <h1>Welcome to TaskFlow</h1>
+{% block title %}Dashboard | TaskFlow{% endblock %}
 
-    <p>Organize your work. Focus on what matters.</p>
+{% block breadcrumb %}Overview{% endblock %}
 
-    <h2>Manage Your Tasks</h2>
+{% block content %}
 
-    <p>
-        Stay organized and make your day productive.
-    </p>
+<!-- Welcome Section -->
+<section class="welcome-section">
 
-</body>
-</html>
+    <div>
+        <p class="eyebrow">YOUR PRODUCTIVITY SPACE</p>
+
+        <h1>Welcome to TaskFlow</h1>
+
+        <p class="welcome-description">
+            Organize your work, manage your priorities
+            and make every day productive.
+        </p>
+    </div>
+
+    <div class="welcome-decoration">
+        <span>✦</span>
+    </div>
+
+</section>
+
+
+<!-- Statistics -->
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total Tasks</p>
+        <h2>12</h2>
+        <span class="stat-note">Sample overview</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Completed</p>
+        <h2>08</h2>
+        <span class="stat-note">Sample overview</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Pending</p>
+        <h2>04</h2>
+        <span class="stat-note">Sample overview</span>
+    </div>
+
+</section>
+
+
+<!-- Task Overview -->
+<section class="content-card">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h2>Task Overview</h2>
+        </div>
+
+        <span class="sample-badge">Demo data</span>
+    </div>
+
+    <div class="task-item">
+        <div class="task-indicator"></div>
+
+        <div class="task-details">
+            <h3>Complete project documentation</h3>
+            <p>Prepare the project requirements</p>
+        </div>
+
+        <span class="task-status completed">Completed</span>
+    </div>
+
+    <div class="task-item">
+        <div class="task-indicator pending-indicator"></div>
+
+        <div class="task-details">
+            <h3>Learn Django Forms</h3>
+            <p>Practice form fields and validation</p>
+        </div>
+
+        <span class="task-status pending">Pending</span>
+    </div>
+
+    <div class="task-item">
+        <div class="task-indicator pending-indicator"></div>
+
+        <div class="task-details">
+            <h3>Build To-Do application</h3>
+            <p>Implement HTML and Django forms</p>
+        </div>
+
+        <span class="task-status pending">Pending</span>
+    </div>
+
+</section>
+
+
+<!-- Form Selection -->
+<section class="form-section" id="form-options">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">GET STARTED</p>
+            <h2>Explore Form Validation</h2>
+        </div>
+    </div>
+
+    <div class="form-grid">
+
+        <div class="form-card">
+            <div class="form-icon">01</div>
+
+            <h3>HTML Form</h3>
+
+            <p>
+                Build a form using HTML and understand
+                how Django handles submitted data.
+            </p>
+
+            <span class="coming-soon">Coming in Phase 5</span>
+        </div>
+
+
+        <div class="form-card">
+            <div class="form-icon">02</div>
+
+            <h3>Django Form</h3>
+
+            <p>
+                Learn Django form classes, field validation
+                and error handling.
+            </p>
+
+            <span class="coming-soon">Coming in Phase 6</span>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
