@@ -1,0 +1,112 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Create Task | TaskFlow{% endblock %}
+{% block breadcrumb %}Create Task{% endblock %}
+
+{% block content %}
+
+<section class="form-page">
+    <div class="form-heading">
+        <p class="eyebrow">NEW TASK</p>
+        <h1>Create a Task</h1>
+        <p>Enter your task details below.</p>
+    </div>
+
+    <div class="form-card">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-field">
+                <label for="title">Task Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    class="form-control"
+                    placeholder="Enter task title"
+                    value="{{ form_data.title }}"
+                    required
+                >
+
+                {% if errors.title %}
+                    <p class="field-error">{{ errors.title }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form-field">
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Describe your task"
+                    required
+                >{{ form_data.description }}</textarea>
+
+                {% if errors.description %}
+                    <p class="field-error">{{ errors.description }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form-field">
+                <label for="priority">Priority</label>
+                <select
+                    id="priority"
+                    name="priority"
+                    class="form-control"
+                    required
+                >
+                    <option value="">Select priority</option>
+
+                    <option value="low"
+                        {% if form_data.priority == 'low' %}selected{% endif %}>
+                        Low
+                    </option>
+
+                    <option value="medium"
+                        {% if form_data.priority == 'medium' %}selected{% endif %}>
+                        Medium
+                    </option>
+
+                    <option value="high"
+                        {% if form_data.priority == 'high' %}selected{% endif %}>
+                        High
+                    </option>
+                </select>
+
+                {% if errors.priority %}
+                    <p class="field-error">{{ errors.priority }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form-field">
+                <label for="due_date">Due Date</label>
+                <input
+                    type="date"
+                    id="due_date"
+                    name="due_date"
+                    class="form-control"
+                    value="{{ form_data.due_date }}"
+                    required
+                >
+
+                {% if errors.due_date %}
+                    <p class="field-error">{{ errors.due_date }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'home' %}" class="secondary-button">
+                    Cancel
+                </a>
+
+                <button type="submit" class="primary-button">
+                    Create Task
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+{% endblock %}
