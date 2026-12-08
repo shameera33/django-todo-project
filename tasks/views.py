@@ -1,3 +1,5 @@
+
+from .forms import TaskForm
 from datetime import datetime
 
 from django.shortcuts import render, redirect
@@ -58,6 +60,23 @@ def html_task_form(request):
     return render(request, 'tasks/html_form.html', {
         'errors': errors,
         'form_data': form_data,
+    })
+
+
+# NEW VIEW: Django Forms
+def django_task_form(request):
+
+    if request.method == 'POST':
+        form = TaskForm(request.POST)
+
+        if form.is_valid():
+            return redirect('success')
+
+    else:
+        form = TaskForm()
+
+    return render(request, 'tasks/django_form.html', {
+        'form': form,
     })
 
 
