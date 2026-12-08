@@ -660,3 +660,42 @@ a {
     color: #777;
     margin-bottom: 25px;
 }
+
+/* Django messages */
+
+.messages-container {
+    max-width: 100%;
+    margin-bottom: 20px;
+}
+
+.alert {
+    padding: 14px 18px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: #e8f7ed;
+    color: #237a43;
+    border: 1px solid #bce5c9;
+}
+
+.alert-error {
+    background: #fdecec;
+    color: #b42323;
+    border: 1px solid #f5c2c2;
+}
+
+.alert-warning {
+    background: #fff5df;
+    color: #946200;
+    border: 1px solid #f2dda9;
+}
+
+.alert-info {
+    background: #eaf3ff;
+    color: #245a9b;
+    border: 1px solid #c8dcfa;
+}
