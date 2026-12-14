@@ -1,5 +1,6 @@
 
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,87 +9,82 @@
 
     <title>{% block title %}TaskFlow{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}?v=3">
 </head>
 
 <body>
 
-<div class="app-layout">
+    <div class="app-container">
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
+        <!-- Sidebar -->
+        <aside class="sidebar">
 
-        <div class="brand">
-            <div class="brand-icon">T</div>
-            <span>TaskFlow</span>
-        </div>
-
-        <p class="sidebar-label">WORKSPACE</p>
-
-        <nav class="sidebar-nav">
-
-            <a href="/" class="nav-link active">
-                <span class="nav-icon">⌂</span>
-                Overview
+            <a href="{% url 'home' %}" class="logo">
+                TaskFlow<span>.</span>
             </a>
 
-            <a href="#form-options" class="nav-link">
-                <span class="nav-icon">＋</span>
-                Add Task
-            </a>
+            <p class="menu-label">WORKSPACE</p>
 
-        </nav>
+            <nav class="sidebar-nav">
 
-        <div class="sidebar-bottom">
-            <div class="profile-avatar">TF</div>
-            <div>
-                <strong>My Workspace</strong>
-                <small>Personal productivity</small>
-            </div>
-        </div>
+                <a href="{% url 'home' %}" class="nav-link">
+                    <span class="nav-icon">＋</span>
+                    <span>Add Task</span>
+                </a>
 
-    </aside>
+                <a href="{% url 'task_list' %}" class="nav-link">
+                    <span class="nav-icon">☷</span>
+                    <span>My Tasks</span>
+                </a>
 
+            </nav>
 
-    <!-- Main Content -->
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <span class="breadcrumb">Workspace /</span>
-                <span class="breadcrumb-current">
-                    {% block breadcrumb %}Overview{% endblock %}
-                </span>
+            <div class="sidebar-footer">
+                <div class="footer-icon">✓</div>
+                <p>Stay organized.</p>
+                <p>Get things done.</p>
             </div>
 
-            <div class="topbar-right">
-                <span class="status-dot"></span>
-                <span>Personal workspace</span>
-            </div>
-        </header>
+        </aside>
 
-{% if messages %}
-    <div class="messages-container">
-        {% for message in messages %}
-            <div class="alert alert-{{ message.tags }}">
-                {{ message }}
-            </div>
-        {% endfor %}
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="topbar-content">
+
+                    <div>
+                        <p class="welcome-text">YOUR PERSONAL WORKSPACE</p>
+
+                        <h2>
+                            {% block heading %}Dashboard{% endblock %}
+                        </h2>
+                    </div>
+
+                    <!-- Back Button -->
+                    <a href="{% url 'home' %}" class="back-button">← Back</a>
+
+                </div>
+
+            </header>
+
+            <section class="page-content">
+
+                {% block breadcrumb %}{% endblock %}
+
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+            <footer class="main-footer">
+                TaskFlow &copy; 2026. Stay productive.
+            </footer>
+
+        </main>
+
     </div>
-{% endif %}
-
-<section class="page-content">
-    {% block content %}
-    {% endblock %}
-</section>
-
-        <footer class="footer">
-            TaskFlow &copy; 2026. Stay organized, stay focused.
-        </footer>
-
-    </main>
-
-</div>
 
 </body>
 </html>
