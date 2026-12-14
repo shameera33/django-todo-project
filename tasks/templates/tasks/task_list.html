@@ -1,0 +1,72 @@
+
+{% extends 'tasks/base.html' %}
+
+{% block title %}My Tasks | TaskFlow{% endblock %}
+{% block heading %}My Tasks{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Your Tasks</h1>
+<p class="page-description">
+    View and manage all your tasks in one place.
+</p>
+
+<div class="task-list">
+
+    {% for task in tasks %}
+
+    <div class="task-card">
+
+        <div class="task-info">
+
+            <h3 class="{% if task.is_completed %}completed{% endif %}">
+                {{ task.title }}
+            </h3>
+
+            {% if task.description %}
+                <p>{{ task.description }}</p>
+            {% endif %}
+
+            <span class="priority">{{ task.priority }} Priority</span>
+
+            {% if task.due_date %}
+                <p>Due date: {{ task.due_date }}</p>
+            {% endif %}
+
+        </div>
+
+        <div class="task-actions">
+
+<form method="POST" action="{% url 'toggle_task' task.id %}">
+    {% csrf_token %}
+    <label class="completion-label">
+        <input type="checkbox"
+               {% if task.is_completed %}checked{% endif %}
+               onchange="this.form.submit()">
+        Done
+    </label>
+</form>
+
+            <form method="POST" action="{% url 'delete_task' task.id %}">
+                {% csrf_token %}
+                <button type="submit" class="action-link delete-link">
+                    Delete
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-state">
+        <h3>No tasks yet!</h3>
+        <p>Create your first task to get started.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
