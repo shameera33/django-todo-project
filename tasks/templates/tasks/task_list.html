@@ -7,6 +7,7 @@
 {% block content %}
 
 <h1 class="page-title">Your Tasks</h1>
+
 <p class="page-description">
     View and manage all your tasks in one place.
 </p>
@@ -27,7 +28,9 @@
                 <p>{{ task.description }}</p>
             {% endif %}
 
-            <span class="priority">{{ task.priority }} Priority</span>
+            <span class="priority">
+                {{ task.priority }} Priority
+            </span>
 
             {% if task.due_date %}
                 <p>Due date: {{ task.due_date }}</p>
@@ -37,22 +40,35 @@
 
         <div class="task-actions">
 
-<form method="POST" action="{% url 'toggle_task' task.id %}">
-    {% csrf_token %}
-    <label class="completion-label">
-        <input type="checkbox"
-               {% if task.is_completed %}checked{% endif %}
-               onchange="this.form.submit()">
-        Done
-    </label>
-</form>
-
-            <form method="POST" action="{% url 'delete_task' task.id %}">
+            <!-- Completion -->
+            <form method="POST"
+                  action="{% url 'toggle_task' task.id %}">
                 {% csrf_token %}
-                <button type="submit" class="action-link delete-link">
-                    Delete
-                </button>
+
+                <label class="completion-label">
+                    <input
+                        type="checkbox"
+                        {% if task.is_completed %}checked{% endif %}
+                        onchange="this.form.submit()"
+                    >
+                    Done
+                </label>
             </form>
+
+            <!-- Edit -->
+            <a href="{% url 'edit_task' task.id %}"
+               class="action-link edit-link">
+                Edit
+            </a>
+
+            <!-- Delete -->
+            <button
+                type="button"
+                class="action-link delete-link"
+                onclick="openDeleteModal('{% url 'delete_task' task.id %}', this)"
+            >
+                Delete
+            </button>
 
         </div>
 
@@ -68,5 +84,102 @@
     {% endfor %}
 
 </div>
+
+
+<!-- SINGLE DELETE CONFIRMATION MODAL -->
+
+<div id="deleteModal"
+     class="modal-overlay"
+     hidden
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="deleteModalTitle">
+
+    <div class="modal-box">
+
+        <h3 id="deleteModalTitle">Delete this task?</h3>
+
+        <p>
+            Are you sure you want to delete this task?
+            This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="cancel-btn"
+                onclick="closeDeleteModal()">
+                Cancel
+            </button>
+
+            <form id="deleteForm" method="POST">
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="confirm-delete-btn">
+                    Yes, Delete
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const deleteModal = document.getElementById('deleteModal');
+    const deleteForm = document.getElementById('deleteForm');
+
+    let previousDeleteButton = null;
+
+    // Keep modal hidden when the page initially loads.
+    deleteModal.hidden = true;
+
+    function openDeleteModal(deleteUrl, button) {
+
+        deleteForm.action = deleteUrl;
+
+        previousDeleteButton = button;
+
+        deleteModal.hidden = false;
+
+        deleteModal.querySelector('.cancel-btn').focus();
+    }
+
+    function closeDeleteModal() {
+
+        deleteModal.hidden = true;
+
+        deleteForm.action = '';
+
+        if (previousDeleteButton) {
+            previousDeleteButton.focus();
+        }
+    }
+
+    // Close modal when clicking outside its box.
+    deleteModal.addEventListener('click', function(event) {
+
+        if (event.target === deleteModal) {
+            closeDeleteModal();
+        }
+
+    });
+
+    // Close modal using Escape key.
+    document.addEventListener('keydown', function(event) {
+
+        if (event.key === 'Escape' && !deleteModal.hidden) {
+            closeDeleteModal();
+        }
+
+    });
+
+</script>
 
 {% endblock %}
