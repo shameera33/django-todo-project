@@ -1,84 +1,93 @@
 
 from datetime import date, timedelta
 
-from django.test import SimpleTestCase
+from django.test import TestCase
 from django.urls import reverse
 
+from .models import Task
 
-class TaskFlowViewTests(SimpleTestCase):
+
+class TaskFlowViewTests(TestCase):
 
     def setUp(self):
         self.due_date = (
             date.today() + timedelta(days=7)
         ).strftime('%Y-%m-%d')
 
+        self.task = Task.objects.create(
+            title='Learn Django',
+            description='Practice Django development',
+            priority='Medium',
+            due_date=date.today() + timedelta(days=7)
+        )
+
     # Test 1: Home page loads
     def test_home_page_loads(self):
         response = self.client.get(reverse('home'))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Django Form')
 
-    # Test 2: HTML form page loads
-    def test_html_form_page_loads(self):
-        response = self.client.get(reverse('html_form'))
-
-        self.assertEqual(response.status_code, 200)
-
-    # Test 3: Django form page loads
-    def test_django_form_page_loads(self):
-        response = self.client.get(reverse('django_form'))
-
-        self.assertEqual(response.status_code, 200)
-
-    # Test 4: Success page loads
-    def test_success_page_loads(self):
-        response = self.client.get(reverse('success'))
-
-        self.assertEqual(response.status_code, 200)
-
-    # Test 5: Django Form accepts valid data
-    def test_django_form_accepts_valid_data(self):
+    # Test 2: Task creation works
+    def test_create_task(self):
         response = self.client.post(
-            reverse('django_form'),
+            reverse('home'),
             {
-                'title': 'Learn Django',
-                'description': 'Learn Django forms and validation',
-                'priority': 'high',
-                'due_date': self.due_date,
-            },
-            follow=True
-        )
-
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(
-            response,
-            'Your task details passed validation successfully.'
-        )
-
-    # Test 6: HTML form rejects empty title
-    def test_html_form_rejects_empty_title(self):
-        response = self.client.post(
-            reverse('html_form'),
-            {
-                'title': '',
-                'description': 'Learn Django',
-                'priority': 'low',
+                'title': 'Build Django Project',
+                'description': 'Practice Django development',
+                'priority': 'High',
                 'due_date': self.due_date,
             }
         )
 
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Task title is required.')
+        self.assertRedirects(response, reverse('task_list'))
 
-    # Test 7: Django Form rejects numeric-only title
-    def test_django_form_rejects_numeric_title(self):
+        self.assertTrue(
+            Task.objects.filter(title='Build Django Project').exists()
+        )
+
+    # Test 3: Task listing page loads
+    def test_task_list_loads(self):
+        response = self.client.get(reverse('task_list'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Learn Django')
+
+    # Test 4: Edit page loads with existing task
+    def test_edit_task_page_loads(self):
+        response = self.client.get(
+            reverse('edit_task', args=[self.task.id])
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Learn Django')
+
+    # Test 5: Existing task can be updated
+    def test_edit_task(self):
         response = self.client.post(
-            reverse('django_form'),
+            reverse('edit_task', args=[self.task.id]),
+            {
+                'title': 'Learn Python',
+                'description': 'Practice Python programming',
+                'priority': 'High',
+                'due_date': self.due_date,
+            }
+        )
+
+        self.assertRedirects(response, reverse('task_list'))
+
+        self.task.refresh_from_db()
+
+        self.assertEqual(self.task.title, 'Learn Python')
+        self.assertEqual(self.task.priority, 'High')
+
+    # Test 6: Numeric-only title is rejected
+    def test_numeric_title_is_rejected(self):
+        response = self.client.post(
+            reverse('home'),
             {
                 'title': '12345',
-                'description': 'Practice Django forms',
-                'priority': 'low',
+                'description': 'Practice Django',
+                'priority': 'Low',
                 'due_date': self.due_date,
             }
         )
@@ -89,18 +98,18 @@ class TaskFlowViewTests(SimpleTestCase):
             'Task title cannot contain only numbers.'
         )
 
-    # Test 8: Django Form rejects past due date
-    def test_django_form_rejects_past_due_date(self):
+    # Test 7: Past due date is rejected
+    def test_past_due_date_is_rejected(self):
         past_date = (
             date.today() - timedelta(days=1)
         ).strftime('%Y-%m-%d')
 
         response = self.client.post(
-            reverse('django_form'),
+            reverse('home'),
             {
                 'title': 'Learn Django',
-                'description': 'Practice Django forms',
-                'priority': 'low',
+                'description': 'Practice Django',
+                'priority': 'Low',
                 'due_date': past_date,
             }
         )
@@ -111,39 +120,38 @@ class TaskFlowViewTests(SimpleTestCase):
             'Due date cannot be in the past.'
         )
 
-    # Test 9: Django Form rejects short description for high priority
-    def test_django_form_rejects_short_description_for_high_priority(self):
+    # Test 8: Task completion works
+    def test_toggle_task_completion(self):
         response = self.client.post(
-            reverse('django_form'),
-            {
-                'title': 'Learn Django',
-                'description': 'Short',
-                'priority': 'high',
-                'due_date': self.due_date,
-            }
+            reverse('toggle_task', args=[self.task.id])
         )
 
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(
-            response,
-            'For high-priority tasks, description must contain at least 10 characters.'
-        )
+        self.assertRedirects(response, reverse('task_list'))
 
-    # Test 10: HTML Form accepts valid data
-    def test_html_form_accepts_valid_data(self):
+        self.task.refresh_from_db()
+
+        self.assertTrue(self.task.is_completed)
+
+    # Test 9: Task deletion works after confirmation
+    def test_delete_task(self):
         response = self.client.post(
-            reverse('html_form'),
-            {
-                'title': 'Learn Django',
-                'description': 'Practice Django forms',
-                'priority': 'high',
-                'due_date': self.due_date,
-            },
-            follow=True
+            reverse('delete_task', args=[self.task.id])
         )
 
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(
-            response,
-            'Your task details passed validation successfully.'
+        self.assertRedirects(response, reverse('task_list'))
+
+        self.assertFalse(
+            Task.objects.filter(id=self.task.id).exists()
+        )
+
+    # Test 10: Delete cannot happen through GET
+    def test_delete_task_rejects_get_request(self):
+        response = self.client.get(
+            reverse('delete_task', args=[self.task.id])
+        )
+
+        self.assertEqual(response.status_code, 405)
+
+        self.assertTrue(
+            Task.objects.filter(id=self.task.id).exists()
         )

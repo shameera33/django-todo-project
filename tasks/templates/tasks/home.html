@@ -2,112 +2,64 @@
 {% extends 'tasks/base.html' %}
 
 {% block title %}Add Task | TaskFlow{% endblock %}
-
 {% block heading %}Add a New Task{% endblock %}
 
 {% block content %}
 
-<div class="form-heading">
+<h1 class="page-title">Create your next task</h1>
 
-    <span class="eyebrow">GET STARTED</span>
-
-    <h1 class="page-title">Create your next task</h1>
-
-    <p class="page-description">
-        Plan your day, organize your work and make progress
-        one task at a time.
-    </p>
-
-</div>
+<p class="page-description">
+    Organize your work and stay productive.
+    Add a task to get started.
+</p>
 
 <div class="form-card">
 
-    <div class="card-heading">
-        <h3>Task Details</h3>
-        <p>Fill in the information below to create a task.</p>
-    </div>
-
     <form method="POST">
-
         {% csrf_token %}
 
-        <div class="form-field">
+        <div class="form-group">
+            {{ form.title.label_tag }}
+            {{ form.title }}
 
-            <label for="title">Task Title <span class="required">*</span></label>
-
-            <input
-                type="text"
-                id="title"
-                name="title"
-                class="form-control"
-                placeholder="Example: Complete Django project"
-                maxlength="200"
-                required
-            >
-
+            {% for error in form.title.errors %}
+                <p class="field-error">{{ error }}</p>
+            {% endfor %}
         </div>
 
-        <div class="form-field">
+        <div class="form-group">
+            {{ form.description.label_tag }}
+            {{ form.description }}
 
-            <label for="description">Description</label>
-
-            <textarea
-                id="description"
-                name="description"
-                class="form-control"
-                rows="4"
-                placeholder="Add more details about your task..."
-            ></textarea>
-
+            {% for error in form.description.errors %}
+                <p class="field-error">{{ error }}</p>
+            {% endfor %}
         </div>
 
-        <div class="form-row">
+        <div class="form-group">
+            {{ form.priority.label_tag }}
+            {{ form.priority }}
 
-            <div class="form-field">
-
-                <label for="priority">Priority</label>
-
-                <select
-                    id="priority"
-                    name="priority"
-                    class="form-control"
-                >
-                    <option value="Low">Low</option>
-                    <option value="Medium" selected>Medium</option>
-                    <option value="High">High</option>
-                </select>
-
-            </div>
-
-            <div class="form-field">
-
-                <label for="due_date">Due Date</label>
-
-                <input
-                    type="date"
-                    id="due_date"
-                    name="due_date"
-                    class="form-control"
-                >
-
-            </div>
-
+            {% for error in form.priority.errors %}
+                <p class="field-error">{{ error }}</p>
+            {% endfor %}
         </div>
 
-        <div class="form-actions">
+        <div class="form-group">
+            {{ form.due_date.label_tag }}
+            {{ form.due_date }}
 
-            <button type="submit" class="primary-button">
-                <span>＋</span> Create Task
-            </button>
-
+            {% for error in form.due_date.errors %}
+                <p class="field-error">{{ error }}</p>
+            {% endfor %}
         </div>
+
+        <button type="submit" class="primary-btn">
+            + Create Task
+        </button>
 
     </form>
 
-</div>
-
-<div class="help-text">
-    <span>Tip:</span> Break larger goals into smaller, manageable tasks.
 </div>
 
 {% endblock %}
