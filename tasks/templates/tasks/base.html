@@ -39,6 +39,15 @@
 
             </nav>
 
+                        <div class="user-box">
+                <p class="user-name">👤 {{ request.user.username }}</p>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            </div>
+
             <div class="sidebar-footer">
                 <div class="footer-icon">✓</div>
                 <p>Stay organized.</p>

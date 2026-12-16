@@ -1,0 +1,37 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}TaskFlow{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}?v=4">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-wrapper">
+
+        <a href="{% url 'login' %}" class="logo auth-logo">
+            TaskFlow<span>.</span>
+        </a>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="auth-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="auth-card">
+            {% block content %}{% endblock %}
+        </div>
+
+        <p class="auth-footer">TaskFlow &copy; 2026. Stay productive.</p>
+
+    </div>
+
+</body>
+</html>
