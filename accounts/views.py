@@ -1,5 +1,5 @@
 from django.contrib import messages
-from django.contrib.auth import login, logout
+from django.contrib.auth import logout
 from django.shortcuts import render, redirect
 from django.views.decorators.http import require_POST
 
@@ -14,9 +14,12 @@ def signup(request):
         form = SignUpForm(request.POST)
 
         if form.is_valid():
-            user = form.save()
-            login(request, user)
-            return redirect('task_list')
+            form.save()
+            messages.success(
+                request,
+                'Account created successfully. Please log in.'
+            )
+            return redirect('login')
     else:
         form = SignUpForm()
 
