@@ -917,3 +917,19 @@ textarea.form-control,
 .logout-btn:hover {
     background: #383957;
 }
+
+/* Vue additions */
+
+.nav-link.router-link-exact-active {
+    background: #383957;
+    color: #ffffff;
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.logo {
+    cursor: pointer;
+}
