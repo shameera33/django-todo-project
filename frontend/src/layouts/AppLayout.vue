@@ -1,10 +1,15 @@
 <script setup>
+import { computed } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 
 const auth = useAuthStore()
 const route = useRoute()
 const router = useRouter()
+
+const initial = computed(() =>
+  (auth.username || '?').charAt(0).toUpperCase()
+)
 
 async function logout() {
   await auth.logout()
@@ -15,8 +20,14 @@ async function logout() {
 <template>
   <div class="app-container">
     <aside class="sidebar">
-      <RouterLink :to="{ name: 'tasks' }" class="logo">
-        TaskFlow<span>.</span>
+      <!-- Profile + brand: opens the Add Task page -->
+      <RouterLink :to="{ name: 'task-new' }" class="brand">
+        <span class="avatar">{{ initial }}</span>
+
+        <span class="brand-text">
+          <span class="brand-name">TaskFlow<span class="dot">.</span></span>
+          <span class="brand-user">{{ auth.username }}</span>
+        </span>
       </RouterLink>
 
       <p class="menu-label">WORKSPACE</p>
@@ -33,18 +44,24 @@ async function logout() {
         </RouterLink>
       </nav>
 
-      <div class="user-box">
-        <p class="user-name">👤 {{ auth.username }}</p>
-        <button type="button" class="logout-btn" @click="logout">
-          Logout
-        </button>
-      </div>
-
-      <div class="sidebar-footer">
-        <div class="footer-icon">✓</div>
-        <p>Stay organized.</p>
-        <p>Get things done.</p>
-      </div>
+      <!-- Logout pinned to the bottom -->
+      <button type="button" class="logout-btn sidebar-logout" @click="logout">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        <span>Logout</span>
+      </button>
     </aside>
 
     <main class="main-content">
@@ -54,10 +71,6 @@ async function logout() {
             <p class="welcome-text">YOUR PERSONAL WORKSPACE</p>
             <h2>{{ route.meta.title }}</h2>
           </div>
-
-          <button type="button" class="back-button" @click="router.back()">
-            ← Back
-          </button>
         </div>
       </header>
 

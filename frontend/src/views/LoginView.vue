@@ -17,8 +17,7 @@ async function submit() {
 
   try {
     await auth.login(form)
-    router.push(route.query.next || { name: 'tasks' })
-  } catch (error) {
+    router.push({ name: 'task-new' })  } catch (error) {
     errorMessage.value =
       error.response?.data?.detail ||
       'Could not log in. Is the server running?'
