@@ -27,8 +27,7 @@ const router = createRouter({
       component: AppLayout,
       meta: { requiresAuth: true },
       children: [
-        { path: '', redirect: { name: 'tasks' } },
-        {
+        { path: '', redirect: { name: 'task-new' } },        {
           path: 'tasks',
           name: 'tasks',
           component: TaskListView,
@@ -60,7 +59,7 @@ router.beforeEach((to) => {
   }
 
   if (to.meta.guestOnly && auth.isLoggedIn) {
-    return { name: 'tasks' }
+    return { name: 'task-new' }
   }
 })
 
